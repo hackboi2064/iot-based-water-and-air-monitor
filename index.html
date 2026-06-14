@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IoT-Based Air and Water Quality Monitoring System — Workshop Practice Project" />
+  <title>IoT Air &amp; Water Quality Monitor</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Project stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 1 — LOGIN
+═══════════════════════════════════════════════════════════ -->
+<main id="page-login" class="page">
+
+  <div class="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo__icon">
+        <i class="fa-solid fa-wave-square"></i>
+      </div>
+      <span class="login-logo__eyebrow">Workshop Practice Project</span>
+      <h1 class="login-logo__title">
+        IoT-Based Air and Water Quality Monitoring System
+      </h1>
+    </div>
+
+    <!-- Username -->
+    <div class="form-group">
+      <label for="input-username">Username</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="input-username" class="form-input"
+               placeholder="Enter your username" autocomplete="username" />
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="input-password">Password</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="input-password" class="form-input"
+               placeholder="Enter your password" autocomplete="current-password" />
+      </div>
+    </div>
+
+    <!-- Remember + Forgot -->
+    <div class="form-row">
+      <label class="checkbox-wrap">
+        <input type="checkbox" id="remember-me" /> Remember me
+      </label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <!-- Error message slot -->
+    <p id="login-error" style="color:var(--red);font-size:12px;margin-bottom:12px;text-align:center;min-height:16px;"></p>
+
+    <!-- Login -->
+    <button id="btn-login" class="btn-login" type="button">
+      <i class="fa-solid fa-right-to-bracket"></i>
+      Login to Dashboard
+    </button>
+
+    <p class="login-footer">Secure IoT Monitoring Portal &nbsp;·&nbsp; v2.4.1</p>
+  </div>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 2 — DASHBOARD
+═══════════════════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+
+    <div class="header-left">
+      <div class="header-logo"><i class="fa-solid fa-wave-square"></i></div>
+      <div>
+        <div class="header-title">
+          IoT Quality Monitor
+          <span class="header-subtitle">Air &amp; Water Monitoring System</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Stream status -->
+      <div class="stream-status">
+        <span class="dot"></span>
+        <span id="stream-label">Loading</span>
+      </div>
+
+      <!-- Clock -->
+      <div class="header-clock">
+        <span id="live-time">--:--:--</span>
+        <span id="live-date">Initialising…</span>
+      </div>
+
+      <!-- Avatar -->
+      <div id="user-avatar" class="user-avatar">AD</div>
+
+      <!-- Logout -->
+      <button id="btn-logout" class="btn-logout" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ── Dashboard Body ── -->
+  <div class="dash-body">
+
+    <!-- ════ QUICK STATISTICS ROW ════ -->
+    <section aria-label="Quick statistics">
+      <div class="stats-grid">
+
+        <!-- Total Records Processed -->
+        <div class="glass-card stat-card">
+          <div class="stat-icon teal"><i class="fa-solid fa-database"></i></div>
+          <div>
+            <div class="stat-label">Records Processed</div>
+            <div class="stat-value" id="stat-records">0</div>
+            <div class="stat-sub" id="stat-rowprog">Row 0 / 1000</div>
+          </div>
+        </div>
+
+        <!-- Active Sensors -->
+        <div class="glass-card stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-microchip"></i></div>
+          <div>
+            <div class="stat-label">Active Sensors</div>
+            <div class="stat-value">10</div>
+            <div class="stat-sub">5 Air · 5 Water</div>
+          </div>
+        </div>
+
+        <!-- Last Updated -->
+        <div class="glass-card stat-card">
+          <div class="stat-icon sky"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div>
+            <div class="stat-label">Last Updated</div>
+            <div class="stat-value" id="stat-lastupdated" style="font-size:15px;">--:--:--</div>
+            <div class="stat-sub">1 sec interval</div>
+          </div>
+        </div>
+
+        <!-- System Health -->
+        <div class="glass-card stat-card">
+          <div class="stat-icon amber"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div style="flex:1">
+            <div class="stat-label">System Health</div>
+            <div class="stat-value" id="stat-health">--%</div>
+            <div class="health-bar-wrap" style="margin-top:6px;">
+              <div class="health-bar" id="health-bar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Stream Status -->
+        <div class="glass-card stat-card">
+          <div class="stat-icon teal"><i class="fa-solid fa-tower-broadcast"></i></div>
+          <div>
+            <div class="stat-label">Data Stream</div>
+            <div class="stat-value" style="font-size:15px;color:var(--green);">
+              <i class="fa-solid fa-circle" style="font-size:8px;"></i> Live
+            </div>
+            <div class="stat-sub">
+              Session: <span id="uptime-display">00:00:00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════ AIR QUALITY SENSORS ════ -->
+    <section aria-label="Air quality monitoring">
+
+      <div class="section-label">
+        <i class="fa-solid fa-wind" style="color:var(--sky);font-size:15px;"></i>
+        <h2>Air Quality Monitoring</h2>
+        <span class="pill pill-air">5 Sensors Active</span>
+      </div>
+
+      <div class="sensor-grid">
+
+        <!-- Temperature -->
+        <div class="glass-card sensor-card air-card" id="card-temp">
+          <div class="sensor-card-top">
+            <div class="sensor-icon air"><i class="fa-solid fa-temperature-half"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">°C</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Temperature Sensor (DHT22)
+          </div>
+        </div>
+
+        <!-- Humidity -->
+        <div class="glass-card sensor-card air-card" id="card-hum">
+          <div class="sensor-card-top">
+            <div class="sensor-icon air"><i class="fa-solid fa-droplet"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">%</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Humidity Sensor (DHT22)
+          </div>
+        </div>
+
+        <!-- AQI -->
+        <div class="glass-card sensor-card air-card" id="card-aqi">
+          <div class="sensor-card-top">
+            <div class="sensor-icon air"><i class="fa-solid fa-smog"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">AQI</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Air Quality Index
+          </div>
+        </div>
+
+        <!-- CO2 -->
+        <div class="glass-card sensor-card air-card" id="card-co2">
+          <div class="sensor-card-top">
+            <div class="sensor-icon air"><i class="fa-solid fa-cloud"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">ppm</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            CO₂ Sensor (MQ-135)
+          </div>
+        </div>
+
+        <!-- PM2.5 -->
+        <div class="glass-card sensor-card air-card" id="card-pm25">
+          <div class="sensor-card-top">
+            <div class="sensor-icon air"><i class="fa-solid fa-satellite-dish"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">µg/m³</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Dust / PM2.5 Sensor
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- ════ WATER QUALITY SENSORS ════ -->
+    <section aria-label="Water quality monitoring">
+
+      <div class="section-label">
+        <i class="fa-solid fa-water" style="color:var(--teal-light);font-size:15px;"></i>
+        <h2>Water Quality Monitoring</h2>
+        <span class="pill pill-water">5 Sensors Active</span>
+      </div>
+
+      <div class="sensor-grid">
+
+        <!-- pH -->
+        <div class="glass-card sensor-card water-card" id="card-ph">
+          <div class="sensor-card-top">
+            <div class="sensor-icon water"><i class="fa-solid fa-vial"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">pH</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            pH Sensor
+          </div>
+        </div>
+
+        <!-- Turbidity -->
+        <div class="glass-card sensor-card water-card" id="card-turb">
+          <div class="sensor-card-top">
+            <div class="sensor-icon water"><i class="fa-solid fa-eye-slash"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">NTU</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Turbidity Sensor
+          </div>
+        </div>
+
+        <!-- TDS -->
+        <div class="glass-card sensor-card water-card" id="card-tds">
+          <div class="sensor-card-top">
+            <div class="sensor-icon water"><i class="fa-solid fa-flask"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">ppm</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            TDS Sensor (Total Dissolved Solids)
+          </div>
+        </div>
+
+        <!-- Dissolved Oxygen -->
+        <div class="glass-card sensor-card water-card" id="card-do">
+          <div class="sensor-card-top">
+            <div class="sensor-icon water"><i class="fa-solid fa-wind"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">mg/L</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Dissolved Oxygen Sensor
+          </div>
+        </div>
+
+        <!-- Water Level -->
+        <div class="glass-card sensor-card water-card" id="card-wl">
+          <div class="sensor-card-top">
+            <div class="sensor-icon water"><i class="fa-solid fa-gauge-high"></i></div>
+            <span class="status-badge standby">Standby</span>
+          </div>
+          <div class="sensor-reading reading-normal">
+            --<span class="sensor-unit">%</span>
+          </div>
+          <div class="sensor-name">
+            <i class="fa-solid fa-circle-dot" style="font-size:7px;margin-right:5px;"></i>
+            Water Level Sensor
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- ════ CHARTS ════ -->
+    <section aria-label="Data visualisation">
+
+      <div class="section-label">
+        <i class="fa-solid fa-chart-line" style="color:var(--sky);font-size:15px;"></i>
+        <h2>Real-Time Data Visualisation</h2>
+        <span class="pill pill-air">Rolling 20-point window</span>
+      </div>
+
+      <div class="charts-grid">
+
+        <!-- Air Chart -->
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div class="chart-title">
+              <i class="fa-solid fa-wind" style="color:var(--sky);font-size:13px;"></i>
+              Air Quality Trend
+            </div>
+            <span class="chart-meta">Temperature · Humidity · AQI · CO₂ · PM2.5</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-air" role="img" aria-label="Live air quality trend chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Water Chart -->
+        <div class="glass-card chart-card">
+          <div class="chart-header">
+            <div class="chart-title">
+              <i class="fa-solid fa-water" style="color:var(--teal-light);font-size:13px;"></i>
+              Water Quality Trend
+            </div>
+            <span class="chart-meta">pH · Turbidity · TDS · DO · Water Level</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-water" role="img" aria-label="Live water quality trend chart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════ ACTIVITY TABLE + SIDE PANEL ════ -->
+    <section aria-label="Activity log and system status">
+      <div class="bottom-grid">
+
+        <!-- Activity Table -->
+        <div class="glass-card table-card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-table-list" style="color:var(--sky);"></i>
+              Live Sensor Activity Log
+            </div>
+            <div class="live-dot" aria-label="Live feed active"></div>
+          </div>
+
+          <table class="data-table" aria-label="Recent sensor readings">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Sensor</th>
+                <th>Reading</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="activity-table-body">
+              <!-- Rows injected by script.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Side Panel -->
+        <aside>
+          <div class="glass-card side-panel">
+
+            <!-- Device Connectivity -->
+            <div class="side-section">
+              <div class="side-heading">
+                <i class="fa-solid fa-server"></i> Device Status
+              </div>
+
+              <div class="device-row">
+                <div>
+                  <div class="device-label">
+                    <i class="fa-solid fa-wifi"></i> Air Monitoring Unit
+                  </div>
+                  <div class="device-sub" style="padding-left:22px;">5/5 sensors connected</div>
+                </div>
+                <span class="conn-badge online">Online</span>
+              </div>
+
+              <div class="device-row">
+                <div>
+                  <div class="device-label">
+                    <i class="fa-solid fa-wifi"></i> Water Monitoring Unit
+                  </div>
+                  <div class="device-sub" style="padding-left:22px;">5/5 sensors connected</div>
+                </div>
+                <span class="conn-badge online">Online</span>
+              </div>
+
+              <div class="device-row">
+                <div class="device-label">
+                  <i class="fa-solid fa-database"></i> Database
+                </div>
+                <span class="conn-badge online">Connected</span>
+              </div>
+
+              <div class="device-row">
+                <div class="device-label">
+                  <i class="fa-solid fa-tower-broadcast"></i> Data Stream
+                </div>
+                <span class="conn-badge online">Live</span>
+              </div>
+
+              <div class="device-row">
+                <div class="device-label">
+                  <i class="fa-solid fa-cloud"></i> Cloud Server
+                </div>
+                <span class="conn-badge online">Online</span>
+              </div>
+            </div>
+
+            <!-- Health Score -->
+            <div class="side-section">
+              <div class="side-heading">
+                <i class="fa-solid fa-heart-pulse"></i> System Health
+              </div>
+              <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:8px;">
+                <span style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text-primary);" id="health-score-side">--%</span>
+                <span style="font-size:11px;color:var(--text-secondary);">Overall Score</span>
+              </div>
+              <div class="health-bar-wrap">
+                <div class="health-bar" id="health-bar-side" style="width:0%"></div>
+              </div>
+              <div style="margin-top:10px;font-size:11px;color:var(--text-secondary);line-height:1.7;">
+                <div style="display:flex;justify-content:space-between;">
+                  <span><i class="fa-solid fa-circle" style="color:var(--green);font-size:7px;"></i> 80–100%</span><span>Excellent</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span><i class="fa-solid fa-circle" style="color:var(--yellow);font-size:7px;"></i> 50–79%</span><span>Moderate</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span><i class="fa-solid fa-circle" style="color:var(--red);font-size:7px;"></i> 0–49%</span><span>Poor</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="side-section">
+              <div class="side-heading">
+                <i class="fa-solid fa-bell"></i> Notifications
+              </div>
+              <div class="notif-item">
+                <div class="notif-dot ok"></div>
+                <div class="notif-text"><strong>System online.</strong> All 10 sensors connected and streaming.</div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-dot info"></div>
+                <div class="notif-text"><strong>CSV loaded.</strong> 1,000 records queued for playback.</div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-dot warn"></div>
+                <div class="notif-text"><strong>Simulation mode.</strong> Data replays from CSV dataset at 1-sec intervals.</div>
+              </div>
+            </div>
+
+            <!-- Timestamps -->
+            <div class="side-section">
+              <div class="side-heading">
+                <i class="fa-solid fa-clock"></i> Session Info
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:2;">
+                <div style="display:flex;justify-content:space-between;">
+                  <span>Uptime</span>
+                  <span style="color:var(--text-primary);font-family:var(--font-mono);" id="uptime-side">--</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span>Dataset size</span>
+                  <span style="color:var(--text-primary);">1,000 rows</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <span>Firmware</span>
+                  <span style="color:var(--teal-light);">v2.4.1</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </div><!-- end .dash-body -->
+
+  <footer class="dash-footer">
+    IoT Air &amp; Water Quality Monitoring System &nbsp;·&nbsp; Workshop Practice Project
+    &nbsp;·&nbsp; Department of Electronics &amp; Communication Engineering
+  </footer>
+
+</div><!-- end #page-dashboard -->
+
+
+<!-- External Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+<!-- Project Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
